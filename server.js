@@ -450,4 +450,6 @@ if (require.main === module) {
   });
 }
 
-module.exports = { createGameServer, scoreSentence, tokenize };
+export { createGameServer, scoreSentence, tokenize };
+
+export default createGameServer;
