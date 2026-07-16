@@ -442,14 +442,17 @@ function createGameServer() {
   return { server, rooms };
 }
 
+const { server } = createGameServer();
+
 if (require.main === module) {
-  const { server } = createGameServer();
   const port = Number(process.env.PORT) || 3000;
   server.listen(port, () => {
     console.log(`Lipogram is ready at http://localhost:${port}`);
   });
 }
 
-export { createGameServer, scoreSentence, tokenize };
+server.createGameServer = createGameServer;
+server.scoreSentence = scoreSentence;
+server.tokenize = tokenize;
 
-export default createGameServer;
+module.exports = server;
